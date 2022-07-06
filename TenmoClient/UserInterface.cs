@@ -1,5 +1,6 @@
 ﻿using System;
 using TenmoClient.Data;
+using TenmoClient.APIClients;
 
 
 namespace TenmoClient
@@ -8,6 +9,7 @@ namespace TenmoClient
     {
         private readonly ConsoleService consoleService = new ConsoleService();
         private readonly AuthService authService = new AuthService();
+        private readonly AccountService acct = new AccountService();
 
         private bool quitRequested = false;
 
@@ -76,7 +78,7 @@ namespace TenmoClient
                     switch (menuSelection)
                     {
                         case 1: // View Balance
-                            Console.WriteLine("NOT IMPLEMENTED!"); // TODO: Implement me
+                            acct.GetBalance();
                             break;
 
                         case 2: // View Past Transfers
@@ -146,6 +148,7 @@ namespace TenmoClient
 
                     // TODO: Do something with this JWT.
                     Console.WriteLine("DOING NOTHING WITH JWT");
+                    
                 }
             }
         }

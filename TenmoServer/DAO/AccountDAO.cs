@@ -6,28 +6,28 @@ using System.Data.SqlClient;
 
 namespace TenmoServer.DAO
 {
-    public class AccountDAO 
+    public class AccountDAO : IAccountDAO
     {
-        private readonly string connStr;
+        private readonly string connectionString = "Server=.\\SQLEXPRESS;Database=tenmo;Trusted_Connection=True;";
 
-        public AccountDAO(string connStr)
+        public AccountDAO(string connectionString)
         {
-            this.connStr = connStr;
+            this.connectionString = connectionString;
         }
 
         
         public decimal GetBalance(string username)
         {
-            using (SqlConnection connection = new SqlConnection(connStr))
+            using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
 
-                SqlCommand command = new SqlCommand("SELECT a.balance FROM users u INNER JOIN accounts a ON a.user_id = u.user_id WHERE u.username = @username");
+                SqlCommand command = new SqlCommand("SELECT a.balance FROM users u INNER JOIN accounts a ON a.user_id = u.user_id WHERE u.username = @username", connection);
 
                 command.Parameters.AddWithValue("@username", username);
 
                 decimal result = Convert.ToDecimal(command.ExecuteScalar());
-
+                 
                 return result;
             }
 

@@ -11,9 +11,9 @@ using TenmoServer.DAO;
 
 namespace TenmoServer.Controllers
 {
-    [Route("[controller]")]
+    [Route("account")]
     [ApiController]
-    [Authorize]
+   
     public class AccountController : ControllerBase
     {
         private readonly IAccountDAO accountDAO;
@@ -27,9 +27,9 @@ namespace TenmoServer.Controllers
         {
             string username = User.Identity.Name;
 
-            Account balance = accountDAO.GetBalance(username);
+            decimal balance = accountDAO.GetBalance(username);
 
-            if(balance == null)
+            if(balance == 0) 
             {
                 return NoContent();
             }

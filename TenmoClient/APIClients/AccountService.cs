@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using RestSharp.Authenticators;
 using RestSharp;
 
 
@@ -33,6 +34,22 @@ namespace TenmoClient.APIClients
                 return 0;
             }
             return response.Data;
+        }
+        private string token;
+        public void UpdateToken(string jwt)
+        {
+            token = jwt;
+
+            // Any request with this client in the future will AUTOMATICALLY
+            // contain the Authorization / Bearer token header
+            if (jwt == null)
+            {
+                client.Authenticator = null;
+            }
+            else
+            {
+                client.Authenticator = new JwtAuthenticator(jwt);
+            }
         }
     }
 }
