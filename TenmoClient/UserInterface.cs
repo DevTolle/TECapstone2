@@ -1,5 +1,7 @@
 ﻿using System;
 using TenmoClient.Data;
+using TenmoClient.APIClients;
+
 
 
 namespace TenmoClient
@@ -8,6 +10,7 @@ namespace TenmoClient
     {
         private readonly ConsoleService consoleService = new ConsoleService();
         private readonly AuthService authService = new AuthService();
+        private readonly AccountService accountService = new AccountService();
 
         private bool quitRequested = false;
 
@@ -76,7 +79,8 @@ namespace TenmoClient
                     switch (menuSelection)
                     {
                         case 1: // View Balance
-                            Console.WriteLine("NOT IMPLEMENTED!"); // TODO: Implement me
+                            accountService.GetBalance();
+                            
                             break;
 
                         case 2: // View Past Transfers
