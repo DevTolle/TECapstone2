@@ -16,7 +16,26 @@ namespace TenmoServer.DAO
             this.connectionString = connectionString;
         }
 
-        
+        public List<Account> GetAllAccounts()
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                List<Account> results = new List<Account>();
+                SqlCommand command = new SqlCommand("SELECT u.user_id, u.username, a.account_id, a.balance FROM accounts a INNER JOIN users u ON u.user_id = a.user_id", connection);
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    int account_id = Convert.ToInt32(reader["account_id"]);
+                    decimal balance = Convert.ToDecimal(reader["balance"]);
+                    int user_id = Convert.ToInt32(reader["user_id"]);
+                    string username = Convert.ToString(reader["username"]);
+                    Account acct = new Account(account_id, user_id, balance, username);
+                    results.Add(acct);
+                }
+                return results;
+            }
+        }
         public Account GetBalance(string username)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -27,13 +46,28 @@ namespace TenmoServer.DAO
 
                 command.Parameters.AddWithValue("@username", username);
 
-                Account result = (Account)command.ExecuteScalar();
-                 
-                return result;
+                decimal placeholder = Convert.ToDecimal(command.ExecuteScalar());
+                Account value = new Account();
+                value.Balance = placeholder;
+                return value;
             }
 
         }
-
-
+        public bool TransferFunds(decimal fundsToTransfer, string username, string usertoTransfer)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                SqlCommand command = new SqlCommand("UPDATE accounts SET balance = balance - @fundsToTransfer FROM accounts a INNER JOIN users u ON u.user_id = a.user_id WHERE u.username = @username", connection);
+                command.Parameters.AddWithValue("@fundsToTransfer", fundsToTransfer);
+                command.Parameters.AddWithValue("@username", username);
+                SqlCommand command2 = new SqlCommand("UPDATE accounts SET balance = balance + @fundsToTransfer FROM accounts a INNER JOIN users u ON u.user_id = a.user_id WHERE u.username = @usertoTransfer", connection);
+                command2.Parameters.AddWithValue("@usertoTransfer", usertoTransfer);
+                command2.Parameters.AddWithValue("@fundsToTransfer", fundsToTransfer);
+                int rowsAffected = command.ExecuteNonQuery();
+                int verification = command2.ExecuteNonQuery();
+                if (rowsAffected + verification >= 2) { return true; } else { return false; }
+            }
+        }
     }
 }

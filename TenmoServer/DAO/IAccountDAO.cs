@@ -9,5 +9,7 @@ namespace TenmoServer.DAO
     public interface IAccountDAO
     {
         Account GetBalance(string username);
+        List<Account> GetAllAccounts();
+        bool TransferFunds(decimal fundsToTransfer, string username, string usertoTransfer);
     }
 }
