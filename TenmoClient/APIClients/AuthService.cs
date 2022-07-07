@@ -11,7 +11,7 @@ namespace TenmoClient
     public class AuthService
     {
         private const string API_BASE_URL = "https://localhost:44315/";
-        private readonly IRestClient client = new RestClient();
+        protected readonly IRestClient client = new RestClient();
 
         public bool IsLoggedIn
         {
@@ -87,6 +87,19 @@ namespace TenmoClient
                 client.Authenticator = new JwtAuthenticator(response.Data.Token);
 
                 return response.Data;
+            }
+        }
+        public void UpdateToken(string jwt)
+        {
+            // Any request with this client in the future will AUTOMATICALLY
+            // contain the Authorization / Bearer token header
+            if (jwt == null)
+            {
+                client.Authenticator = null;
+            }
+            else
+            {
+                client.Authenticator = new JwtAuthenticator(jwt);
             }
         }
     }

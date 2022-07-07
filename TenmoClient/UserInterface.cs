@@ -1,6 +1,7 @@
 ﻿using System;
 using TenmoClient.Data;
 using TenmoClient.APIClients;
+using System.Collections.Generic;
 
 
 namespace TenmoClient
@@ -10,7 +11,6 @@ namespace TenmoClient
         private readonly ConsoleService consoleService = new ConsoleService();
         private readonly AuthService authService = new AuthService();
         private readonly AccountService accountService = new AccountService();
-        private readonly AccountService acct = new AccountService();
 
         private bool quitRequested = false;
 
@@ -79,7 +79,9 @@ namespace TenmoClient
                     switch (menuSelection)
                     {
                         case 1: // View Balance
-                            acct.GetBalance();
+                            Account account = accountService.GetBalance();
+                            Console.WriteLine();
+                            Console.WriteLine("Your current balance is: " + account.Balance.ToString("C"));
                             break;
 
                         case 2: // View Past Transfers
@@ -91,7 +93,21 @@ namespace TenmoClient
                             break;
 
                         case 4: // Send TE Bucks
-                            Console.WriteLine("NOT IMPLEMENTED!"); // TODO: Implement me
+                            List<Account> accounts = accountService.GetOtherUsers();
+                            Console.WriteLine("User_id   ---------------   Username");
+                            foreach (Account acct in accounts)
+                            {
+                                Console.WriteLine(acct.User_id + "   ---------------   " + acct.Username);
+                                Console.WriteLine();
+                            }
+                            Console.WriteLine("What username would you like to send TE bucks to?");
+                            string response = Console.ReadLine();
+                            Console.WriteLine("How much would you like to send?");
+                            string amount = Console.ReadLine();
+                            decimal amountToFund = decimal.Parse(response);
+                            Console.WriteLine("To verify it's really you, what is your username?");
+                            string username = Console.ReadLine();
+                            accountService.TransferFunds(amountToFund, username, amount);
                             break;
 
                         case 5: // Request TE Bucks

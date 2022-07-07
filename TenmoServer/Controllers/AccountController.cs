@@ -22,20 +22,43 @@ namespace TenmoServer.Controllers
             this.accountDAO = accountDAO;
             }
 
-        [HttpGet]
+        [HttpGet("balance")]
+        [Authorize]
         public ActionResult GetBalance()
         {
+           
             string username = User.Identity.Name;
 
             Account balance = accountDAO.GetBalance(username);
 
-            if(username == null) 
+            if (username == null) 
             {
                 return NoContent();
             }
 
             return Ok(balance);
             
+        }
+        [HttpGet]
+        [Authorize]
+        public ActionResult GetAllAccounts()
+        {
+            List<Account> accounts = accountDAO.GetAllAccounts();
+            if (accounts != null)
+            {
+                return Ok(accounts);
+            } 
+            else
+            {
+                return NoContent();
+            }
+        }
+        [HttpPut("transfer")]
+        [Authorize]
+        public ActionResult TransferFunds()
+        {
+            accountDAO.TransferFunds();
+            return Ok();
         }
     }
 }
