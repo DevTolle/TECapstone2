@@ -104,9 +104,11 @@ namespace TenmoClient
                             string response = Console.ReadLine();
                             Console.WriteLine("How much would you like to send?");
                             string amount = Console.ReadLine();
-                            decimal amountToFund = Convert.ToDecimal(response);
-                            
-                            accountService.TransferFunds(amountToFund, amount);
+                            decimal amountToFund = Convert.ToDecimal(amount);
+                            TransRequest trans = new TransRequest();
+                            trans.FundsToTransfer = amountToFund;
+                            trans.ReceiverOfFunds = response;
+                            accountService.TransferFunds(trans);
                             break;
 
                         case 5: // Request TE Bucks

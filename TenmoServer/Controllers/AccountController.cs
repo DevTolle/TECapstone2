@@ -55,10 +55,10 @@ namespace TenmoServer.Controllers
         }
         [HttpPut("transfer")]
         [Authorize]
-        public ActionResult TransferFunds(decimal fundsToTransfer, string receiverOfFunds)
+        public ActionResult TransferFunds(TransRequest transRequest)
         {
-            string username = User.Identity.Name;
-            bool isTransferred = accountDAO.TransferFunds(fundsToTransfer, username, receiverOfFunds);
+            transRequest.Username = User.Identity.Name;
+            bool isTransferred = accountDAO.TransferFunds(transRequest);
 
             if(isTransferred)
             {

@@ -26,9 +26,10 @@ namespace TenmoClient.APIClients
             IRestResponse<List<Account>> response = client.Get<List<Account>>(request);
             return response.Data;
         }
-        public Account TransferFunds(decimal fundsToTransfer, string usertoTransfer)
+        public Account TransferFunds(TransRequest transRequest)
         {
             RestRequest request = new RestRequest(API_BASE_URL + "transfer");
+            request.AddJsonBody(transRequest);
             IRestResponse<Account> response = client.Put<Account>(request);
             return response.Data;
         }

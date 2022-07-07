@@ -46,24 +46,29 @@ namespace TenmoServer.DAO
 
                 command.Parameters.AddWithValue("@username", username);
 
-                decimal placeholder = Convert.ToDecimal(command.ExecuteScalar());
-                Account value = new Account();
-                value.Balance = placeholder;
-                return value;
+                SqlDataReader reader = command.ExecuteReader();
+                Account account = new Account();
+                while(reader.Read())
+                {
+                   
+                    account.Balance = Convert.ToDecimal(reader["balance"]);
+                    
+                }
+                return account;
             }
 
         }
-        public bool TransferFunds(decimal fundsToTransfer, string username, string usertoTransfer)
+        public bool TransferFunds(TransRequest transRequest)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("UPDATE accounts SET balance = balance - @fundsToTransfer FROM accounts a INNER JOIN users u ON u.user_id = a.user_id WHERE u.username = @username", connection);
-                command.Parameters.AddWithValue("@fundsToTransfer", fundsToTransfer);
-                command.Parameters.AddWithValue("@username", username);
+                command.Parameters.AddWithValue("@fundsToTransfer", transRequest.FundsToTransfer);
+                command.Parameters.AddWithValue("@username", transRequest.Username);
                 SqlCommand command2 = new SqlCommand("UPDATE accounts SET balance = balance + @fundsToTransfer FROM accounts a INNER JOIN users u ON u.user_id = a.user_id WHERE u.username = @usertoTransfer", connection);
-                command2.Parameters.AddWithValue("@usertoTransfer", usertoTransfer);
-                command2.Parameters.AddWithValue("@fundsToTransfer", fundsToTransfer);
+                command2.Parameters.AddWithValue("@usertoTransfer", transRequest.ReceiverOfFunds);
+                command2.Parameters.AddWithValue("@fundsToTransfer", transRequest.FundsToTransfer);
                 int rowsAffected = command.ExecuteNonQuery();
                 int verification = command2.ExecuteNonQuery();
                 if (rowsAffected + verification >= 2) { return true; } else { return false; }

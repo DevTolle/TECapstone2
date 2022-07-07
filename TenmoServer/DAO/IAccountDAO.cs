@@ -10,6 +10,6 @@ namespace TenmoServer.DAO
     {
         Account GetBalance(string username);
         List<Account> GetAllAccounts();
-        bool TransferFunds(decimal fundsToTransfer, string username, string usertoTransfer);
+        bool TransferFunds(TransRequest transRequest);
     }
 }
