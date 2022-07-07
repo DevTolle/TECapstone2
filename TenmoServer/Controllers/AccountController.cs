@@ -27,9 +27,9 @@ namespace TenmoServer.Controllers
         {
             string username = User.Identity.Name;
 
-            decimal balance = accountDAO.GetBalance(username);
+            Account balance = accountDAO.GetBalance(username);
 
-            if(balance == 0) 
+            if(username == null) 
             {
                 return NoContent();
             }

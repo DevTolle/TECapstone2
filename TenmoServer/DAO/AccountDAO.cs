@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
+using TenmoServer.Models;
 
 namespace TenmoServer.DAO
 {
@@ -16,7 +17,7 @@ namespace TenmoServer.DAO
         }
 
         
-        public decimal GetBalance(string username)
+        public Account GetBalance(string username)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -26,7 +27,7 @@ namespace TenmoServer.DAO
 
                 command.Parameters.AddWithValue("@username", username);
 
-                decimal result = Convert.ToDecimal(command.ExecuteScalar());
+                Account result = (Account)command.ExecuteScalar();
                  
                 return result;
             }

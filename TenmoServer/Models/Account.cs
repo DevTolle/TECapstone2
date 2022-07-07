@@ -9,14 +9,14 @@ namespace TenmoServer.Models
     {
         public Account()
         {
-            this.account_id = account_id;
-            this.user_id = user_id;
-            this.balance = balance;
+            this.Account_id = Account_id;
+            this.User_id = User_id;
+            this.Balance = Balance;
         }
-        int account_id { get; set; }
+        int Account_id { get; set; }
 
-        int user_id { get; set; }
+        int User_id { get; set; }
 
-        decimal balance { get; set; }
+        decimal Balance { get; set; }
     }
 }

@@ -8,6 +8,6 @@ namespace TenmoServer.DAO
 {
     public interface IAccountDAO
     {
-        decimal GetBalance(string username);
+        Account GetBalance(string username);
     }
 }

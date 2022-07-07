@@ -16,7 +16,6 @@ namespace TenmoClient.APIClients
          public decimal GetBalance()
         {
             RestRequest request = new RestRequest(API_BASE_URL + "account");
-
             IRestResponse<decimal> response = client.Get<decimal>(request);
 
             if (response.ResponseStatus != ResponseStatus.Completed)
@@ -35,10 +34,18 @@ namespace TenmoClient.APIClients
             }
             return response.Data;
         }
+        public bool HasAuthToken
+        {
+            get
+            {
+                return token != null; // TODO: Return true if one is present
+            }
+        }
+
         private string token;
         public void UpdateToken(string jwt)
         {
-            token = jwt;
+             token = jwt;
 
             // Any request with this client in the future will AUTOMATICALLY
             // contain the Authorization / Bearer token header
