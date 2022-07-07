@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using RestSharp.Authenticators;
 using RestSharp;
+using TenmoClient.Data;
 
 
 
@@ -13,16 +14,16 @@ namespace TenmoClient.APIClients
         private const string API_BASE_URL = "https://localhost:44315/";
         private readonly IRestClient client = new RestClient();
 
-         public decimal GetBalance()
+         public API_User GetBalance()
         {
             RestRequest request = new RestRequest(API_BASE_URL + "account");
-            IRestResponse<decimal> response = client.Get<decimal>(request);
+            IRestResponse<API_User> response = client.Get<API_User>(request);
 
             if (response.ResponseStatus != ResponseStatus.Completed)
             {
                 Console.WriteLine("Could not connect to the database; Try again later!");
 
-                return 0;
+                return null;
             }
 
             if (!response.IsSuccessful)
@@ -30,7 +31,7 @@ namespace TenmoClient.APIClients
                 Console.WriteLine("Problem getting balance: " + response.StatusDescription);
                 Console.WriteLine(response.Content);
 
-                return 0;
+                return null;
             }
             return response.Data;
         }

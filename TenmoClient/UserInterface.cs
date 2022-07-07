@@ -142,10 +142,11 @@ namespace TenmoClient
 
                 // Log the user in
                 API_User authenticatedUser = authService.Login(loginUser);
-
+                
                 if (authenticatedUser != null)
                 {
                     string jwt = authenticatedUser.Token;
+                    
                     accountService.UpdateToken(jwt);
                     // TODO: Do something with this JWT.
                     Console.WriteLine("DOING NOTHING WITH JWT");
