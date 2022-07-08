@@ -85,7 +85,22 @@ namespace TenmoClient
                             break;
 
                         case 2: // View Past Transfers
-                            Console.WriteLine("NOT IMPLEMENTED!"); // TODO: Implement me
+                           List<Transfer> transfers = accountService.TransferHistory();
+                           foreach (Transfer transfer in transfers)
+                            {
+                                Console.WriteLine($"{transfer.transfer_id}          From: {transfer.account_from}    To: {transfer.account_to}          {transfer.amount.ToString("C")}");
+                            }
+                            Console.WriteLine("Please enter transfer ID to view details (0 to cancel): ");
+                            string response2 = Console.ReadLine();
+                            if (response2 == "0")
+                            {
+                                break;
+                            }
+                            else
+                            {
+                                int id = Convert.ToInt32(response2);
+                                RunDetailsMenu(id);
+                            }
                             break;
 
                         case 3: // View Pending Requests
@@ -105,10 +120,19 @@ namespace TenmoClient
                             Console.WriteLine("How much would you like to send?");
                             string amount = Console.ReadLine();
                             decimal amountToFund = Convert.ToDecimal(amount);
-                            TransRequest trans = new TransRequest();
-                            trans.FundsToTransfer = amountToFund;
-                            trans.ReceiverOfFunds = response;
-                            accountService.TransferFunds(trans);
+                            Account sufficientFunds = accountService.GetBalance();
+                            if (sufficientFunds.Balance < amountToFund)
+                            {
+                                Console.WriteLine("You don't have enough money, you fuzzy bunny!");
+                            }
+                            else
+                            {
+                                SendMoney trans = new SendMoney();
+                                trans.MoneyToSend = amountToFund;
+                                trans.Receiver = response;
+                                accountService.TransferFunds(trans);
+                                Console.WriteLine("Successfully Transferred!");
+                            }
                             break;
 
                         case 5: // Request TE Bucks
@@ -120,7 +144,7 @@ namespace TenmoClient
                             authService.ClearAuthenticator();
 
                             // NOTE: You will need to clear any stored JWTs in other API Clients
-                            Console.WriteLine("NOT IMPLEMENTED!");
+                            Console.WriteLine("Logged Out!");
 
                             return; // Leaves the menu and should return as someone else
 
@@ -166,10 +190,28 @@ namespace TenmoClient
                     
                     accountService.UpdateToken(jwt);
                     // TODO: Do something with this JWT.
-                    Console.WriteLine("DOING NOTHING WITH JWT");
+                    Console.WriteLine("Login Successful!");
                     
                 }
             }
+        }
+        private void RunDetailsMenu(int transferID)
+        {
+            List<Transfer> transfers = accountService.TransferHistory();
+            foreach (Transfer transfer in transfers)
+            {
+                if (transfer.transfer_id == transferID)
+                {
+                    Console.WriteLine($"Id: {transfer.transfer_id}");
+                    Console.WriteLine($"From: {transfer.account_from}");
+                    Console.WriteLine($"To: {transfer.account_to}");
+                    Console.WriteLine($"Type: {transfer.transfer_type}");
+                    Console.WriteLine($"Status: {transfer.transfer_status}");
+                    Console.WriteLine($"Amount: {transfer.amount.ToString("C")}");
+                }
+            }
+            
+
         }
     }
 }

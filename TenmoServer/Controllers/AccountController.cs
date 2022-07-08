@@ -11,7 +11,7 @@ using TenmoServer.DAO;
 
 namespace TenmoServer.Controllers
 {
-    [Route("account")]
+    [Route("[controller]")]
     [ApiController]
    
     public class AccountController : ControllerBase
@@ -26,17 +26,16 @@ namespace TenmoServer.Controllers
         [Authorize]
         public ActionResult GetBalance()
         {
-           
             string username = User.Identity.Name;
-
             Account balance = accountDAO.GetBalance(username);
-
-            if (username == null) 
+            if (balance != null)
+            {
+                return Ok(balance);
+            }
+            else
             {
                 return NoContent();
             }
-
-            return Ok(balance);
             
         }
         [HttpGet]
@@ -52,23 +51,6 @@ namespace TenmoServer.Controllers
             {
                 return NoContent();
             }
-        }
-        [HttpPut("transfer")]
-        [Authorize]
-        public ActionResult TransferFunds(TransRequest transRequest)
-        {
-            transRequest.Username = User.Identity.Name;
-            bool isTransferred = accountDAO.TransferFunds(transRequest);
-
-            if(isTransferred)
-            {
-                return Ok();
-            }
-            else
-            {
-                return BadRequest("Sorry, that user does not exist.");
-            }
-            
         }
     }
 }
